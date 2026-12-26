@@ -1,6 +1,7 @@
+import { assetPath } from "@/lib/asset";
 import type { SheerCollection, SheerProduct } from "./types";
 
-export const SHEER_PRODUCTS: SheerProduct[] = [
+const RAW_SHEER_PRODUCTS: SheerProduct[] = [
   {
     "id": 4785894522979,
     "handle": "13-6-hd-lace-frontal",
@@ -1485,6 +1486,12 @@ export const SHEER_PRODUCTS: SheerProduct[] = [
     "tags": []
   }
 ];
+
+export const SHEER_PRODUCTS: SheerProduct[] = RAW_SHEER_PRODUCTS.map((product) => ({
+  ...product,
+  featuredImage: assetPath(product.featuredImage),
+  images: product.images.map(assetPath),
+}));
 
 export const SHEER_COLLECTIONS: SheerCollection[] = [
   {

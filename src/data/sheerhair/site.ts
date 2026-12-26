@@ -1,6 +1,7 @@
+import { assetPath } from "@/lib/asset";
 import type { CurrencyCode, SheerHeroSlide, SheerInstaPost, SheerLookbookItem, SheerNavItem } from "./types";
 
-export const SHEER_SITE = {
+const RAW_SHEER_SITE = {
   brandName: "sheerhair",
   logoSrc: "/images/sheerhair/s.png",
   announcement: "SAME DAY DISPATCH AVAILABLE ON ORDERS PLACED BEFORE 3pm BST",
@@ -325,4 +326,30 @@ export const SHEER_SITE = {
     inkMuted: "#666666",
     sale: "#E95144",
   },
+};
+
+export const SHEER_SITE = {
+  ...RAW_SHEER_SITE,
+  logoSrc: assetPath(RAW_SHEER_SITE.logoSrc),
+  currencies: RAW_SHEER_SITE.currencies.map((c) => ({
+    ...c,
+    flag: assetPath(c.flag),
+  })),
+  heroSlides: RAW_SHEER_SITE.heroSlides.map((s) => ({
+    ...s,
+    pcImage: assetPath(s.pcImage),
+    mobileImage: assetPath(s.mobileImage),
+  })),
+  careBannerProducts: RAW_SHEER_SITE.careBannerProducts.map((b) => ({
+    ...b,
+    image: assetPath(b.image),
+  })),
+  lookbook: RAW_SHEER_SITE.lookbook.map((l) => ({
+    ...l,
+    src: assetPath(l.src),
+  })),
+  instafeed: RAW_SHEER_SITE.instafeed.map((p) => ({
+    ...p,
+    src: assetPath(p.src),
+  })),
 };

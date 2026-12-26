@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
+import { assetPath } from "@/lib/asset";
 import { SheerStoreProvider } from "@/components/sheerhair/SheerContext";
 import { SheerHeader } from "@/components/sheerhair/SheerHeader";
 import { SheerFooter } from "@/components/sheerhair/SheerFooter";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   description:
     "SHEERHAIR LTD — Raw Vietnamese & Indonesian hair, Virgin hair wigs, HD frontals & closures, and lace care. Same day dispatch available on orders placed before 3PM BST.",
   icons: {
-    icon: "/images/sheerhair/s.png",
+    icon: assetPath("/images/sheerhair/s.png"),
   },
 };
 

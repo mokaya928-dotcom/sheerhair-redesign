@@ -5,6 +5,10 @@ import {
 } from "@/data/sheerhair/catalog";
 import { SheerProductDetail } from "@/components/sheerhair/SheerProductDetail";
 
+export function generateStaticParams() {
+  return SHEER_PRODUCTS.map((p) => ({ handle: p.handle }));
+}
+
 export default async function SheerProductPage({
   params,
 }: {

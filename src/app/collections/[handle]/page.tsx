@@ -1,8 +1,16 @@
 import {
   getCollectionByHandle,
   getProductsForCollection,
+  SHEER_COLLECTIONS,
 } from "@/data/sheerhair/catalog";
 import { SheerCollectionView } from "@/components/sheerhair/SheerCollectionView";
+
+export function generateStaticParams() {
+  return [
+    { handle: "all" },
+    ...SHEER_COLLECTIONS.map((c) => ({ handle: c.handle })),
+  ];
+}
 
 export default async function SheerCollectionPage({
   params,

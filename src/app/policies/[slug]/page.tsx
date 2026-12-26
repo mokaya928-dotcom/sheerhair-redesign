@@ -3,6 +3,15 @@ import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { getSheerPage, SHEER_PAGES } from "@/data/sheerhair/pages";
 
+export function generateStaticParams() {
+  return [
+    { slug: "contact-information" },
+    { slug: "shipping-policy" },
+    { slug: "refund-policy" },
+    { slug: "privacy-policy" },
+  ];
+}
+
 export default async function SheerPolicyPage({
   params,
 }: {

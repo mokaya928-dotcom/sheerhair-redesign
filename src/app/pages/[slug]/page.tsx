@@ -4,6 +4,10 @@ import { ArrowRight, Calendar, ChevronRight, Mail, MapPin, Phone, Ruler } from "
 import { getSheerPage } from "@/data/sheerhair/pages";
 import { SHEER_SITE } from "@/data/sheerhair/site";
 
+export function generateStaticParams() {
+  return [{ slug: "fittings" }, { slug: "size-guide" }, { slug: "wholesale" }];
+}
+
 export default async function SheerInfoPage({
   params,
 }: {
