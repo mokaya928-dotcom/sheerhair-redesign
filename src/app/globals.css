@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #3c3c3c;
+  --surface: #fafafa;
+  --surface-muted: #f7f7f7;
+  --stone: #e1e1d7;
+  --ink: #232323;
+  --ink-strong: #000000;
+  --ink-muted: #666666;
+  --border-hairline: #ebebeb;
+  --sale: #e95144;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
